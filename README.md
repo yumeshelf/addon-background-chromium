@@ -1,25 +1,19 @@
 # Background Runner (Chromium / NW.js)
 
-Prevents Chromium and NW.js games from throttling timers or pausing execution when the game window loses focus or is occluded.
+Keeps RPG Maker MV, RPG Maker MZ, and HTML/NW.js games running at normal speed when the game window is unfocused or minimized.
 
 ## Supported Engines
 
-- **RPG Maker MV** (`RPGM`, variant `mv`)
-- **RPG Maker MZ** (`RPGM`, variant `mz`)
-- **HTML / WebGL / NW.js** (`HTML`)
+- RPG Maker MV
+- RPG Maker MZ
+- HTML / WebGL / NW.js
 
 ## How It Works
 
-This add-on uses the `launch-args` strategy with **zero native binaries**. When enabled for a compatible game, YumeShelf appends the following Chromium/NW.js command-line flags at launch:
+Chromium and NW.js throttle timers and pause rendering when a game window loses focus. When this add-on is enabled, YumeShelf launches the game with three standard Chromium flags:
 
 - `--disable-background-timer-throttling`
 - `--disable-renderer-backgrounding`
 - `--disable-backgrounding-occluded-windows`
 
-## Platform Support
-
-- **Windows** (`win32`)
-- **Linux** (`linux`)
-- **macOS** (`darwin`)
-
-Because no compiled DLLs, shared libraries, or executable injectors are deployed, this add-on runs identically across all supported operating systems without modifying game directories or triggering antivirus false positives.
+No files are copied into the game folder and no native binaries are injected. Works on Windows, Linux, and macOS.
